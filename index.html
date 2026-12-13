@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Кубики мира — построй свой дом</title>
+<meta name="description" content="Создай свой мир, строй из кубиков и приглашай друзей по паролю.">
+<meta name="theme-color" content="#168ff3">
+<link rel="icon" href="./assets/cube.svg">
+<link rel="preload" href="./assets/nunito-ru.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/lands.webp" as="image">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<section id="lobby">
+  <header>
+    <div class="logo"><img src="./assets/cube.svg" alt=""><div>Кубики <b>мира</b></div></div>
+    <nav>
+      <button class="btn blue" id="catalog" data-icon="globe">Все миры</button>
+      <button class="btn circle sound" aria-label="Выключить звук" data-icon="sound"></button>
+      <button class="btn circle help" aria-label="Как играть" data-icon="help"></button>
+    </nav>
+  </header>
+  <main>
+    <h1><i></i>Создай свой мир<i></i></h1>
+    <div id="biomes" role="group" aria-label="Выбери тип мира"></div>
+    <form id="create" class="panel" autocomplete="off">
+      <label>Название мира
+        <span class="input"><span data-icon="pencil"></span>
+          <input name="name" id="name" required minlength="2" maxlength="28" placeholder="Придумай название" autocomplete="off">
+          <button type="button" id="random" title="Случайное название" aria-label="Случайное название" data-icon="dice"></button>
+        </span>
+      </label>
+      <label>Пароль
+        <span class="input"><span data-icon="lock"></span>
+          <input type="password" name="password" required minlength="6" maxlength="80" placeholder="От 6 символов" autocomplete="new-password">
+          <button type="button" class="reveal" aria-label="Показать пароль" data-icon="eye"></button>
+        </span>
+      </label>
+      <button type="submit" class="btn green" data-icon="plus">Создать мир</button>
+      <output class="error" role="alert"></output>
+    </form>
+  </main>
+</section>
+
+<section id="game" hidden aria-label="Строительная площадка">
+  <canvas id="scene" aria-label="Мир из кубиков. Нажми на траву или грань кубика, чтобы строить."></canvas>
+  <div id="hud">
+    <button id="exit" class="btn circle" title="Сохранить и выйти" aria-label="Сохранить и выйти" data-icon="exit"></button>
+    <div id="worldInfo"><strong id="worldName"></strong><span id="status" role="status"></span></div>
+    <div class="spacer"></div>
+    <button class="btn circle sound" aria-label="Выключить звук" data-icon="sound"></button>
+    <button class="btn circle help" aria-label="Как играть" data-icon="help"></button>
+  </div>
+  <div class="tools left">
+    <button id="undo" class="btn circle" data-icon="undo" title="Отменить" aria-label="Отменить"></button>
+    <button id="redo" class="btn circle" data-icon="redo" title="Повторить" aria-label="Повторить"></button>
+    <button id="house" class="btn circle" data-icon="house" title="Пример дома" aria-label="Пример дома"></button>
+  </div>
+  <div class="tools right">
+    <button id="zoomIn" class="btn circle" data-icon="plus" title="Приблизить" aria-label="Приблизить"></button>
+    <button id="zoomOut" class="btn circle" data-icon="minus" title="Отдалить" aria-label="Отдалить"></button>
+    <button id="center" class="btn circle" data-icon="center" title="Вернуть камеру" aria-label="Вернуть камеру"></button>
+  </div>
+  <div id="tip" role="status" hidden></div>
+  <div id="hotbar" class="panel">
+    <div id="blocks" role="group" aria-label="Материалы"></div>
+    <button id="erase" aria-label="Ластик" title="Ластик" data-icon="erase"></button>
+  </div>
+</section>
+
+<dialog id="worlds" class="panel">
+  <div class="heading"><h2>Все миры</h2><button data-icon="close" aria-label="Закрыть" class="close"></button></div>
+  <div class="input"><span data-icon="search"></span><input type="search" id="search" placeholder="Найти по названию" aria-label="Найти по названию" maxlength="28"></div>
+  <div id="list" aria-live="polite"></div>
+  <button class="btn green" id="newWorld" data-icon="plus">Создать мир</button>
+</dialog>
+<dialog id="join" class="panel">
+  <div class="heading"><h2>Войти в мир</h2><button data-icon="close" class="close" aria-label="Закрыть"></button></div>
+  <div class="row" id="chosen"></div>
+  <form>
+    <label>Пароль мира
+      <span class="input"><span data-icon="lock"></span><input type="password" required name="password" autocomplete="off" placeholder="Введи пароль" maxlength="80">
+      <button type="button" class="reveal" aria-label="Показать пароль" data-icon="eye"></button></span>
+    </label>
+    <output class="error" role="alert"></output>
+    <button type="submit" class="btn green" data-icon="play">Войти</button>
+  </form>
+</dialog>
+<dialog id="info" class="panel">
+  <div class="heading"><h2></h2><button data-icon="close" class="close" aria-label="Закрыть"></button></div>
+  <div id="message"></div>
+  <button id="ok" class="btn green">Понятно</button>
+</dialog>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
