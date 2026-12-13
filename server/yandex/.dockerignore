@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!api.py
+!game.py
+!store.py
+!requirements.txt

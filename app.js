@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s)
 const all=s=>document.querySelectorAll(s)
-const apiURL = location.hostname === 'alexme74.github.io' ? 'https://kubiki-mira.enchantingjuniper.chatgpt.site/api/worlds' : '/api/worlds'
+const apiURL = location.hostname === 'alexme74.github.io' ? 'https://bbaph3sn1ho81am2jdl1.containers.yandexcloud.net/api/worlds' : '/api/worlds'
 const icons={
   globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/>',
   sound:'<path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
@@ -100,7 +100,7 @@ all('.help').forEach(b=>b.onclick=()=>info('Как играть',active?
 
 async function api(data=null,params=''){
   const controller=new AbortController()
-  const timer=setTimeout(()=>controller.abort(),14000)
+  const timer=setTimeout(()=>controller.abort(),24000)
   try{
     const r=await fetch(apiURL+params,{method:data?'POST':'GET',body:data?JSON.stringify(data):undefined,
       signal:controller.signal,credentials:'omit',cache:'no-store',keepalive:data?.action==='leave'})
