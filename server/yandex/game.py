@@ -169,4 +169,3 @@ def post(db, data, ip):
         return dict(ttl=TTL, rev=saved)
 
     return db.run(update)
-

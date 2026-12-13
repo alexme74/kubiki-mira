@@ -94,5 +94,3 @@ def database():
                 # Production must fail closed if its YDB connection is unavailable.
                 _source = Ydb(os.environ['YDB_ENDPOINT'], os.environ['YDB_DATABASE'])
     return _source
-
-

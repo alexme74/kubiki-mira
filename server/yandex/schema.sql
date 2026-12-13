@@ -22,4 +22,3 @@ CREATE TABLE IF NOT EXISTS km_limits (
     until_ts Uint64 NOT NULL,
     PRIMARY KEY (bucket)
 ) WITH (TTL = Interval("PT0S") ON until_ts AS Seconds);
-
